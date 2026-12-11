@@ -541,7 +541,7 @@ services:
   kafka-exporter:    # topic offsets and consumer group lag (bronze-writer)
     <<: *common
     profiles: ["monitoring"]
-    image: danielqsj/kafka-exporter:v1.11.0
+    image: danielqsj/kafka-exporter:v1.12.0
     command: ["--kafka.server=kafka:9092", "--kafka.version=3.9.0"]
     depends_on:
       kafka:
