@@ -1,7 +1,7 @@
 # Shortcuts (Linux/macOS/WSL). Without make, run the plain commands from README.md.
 # Docker needs sudo on your machine?  make up DOCKER="sudo docker"
 .DEFAULT_GOAL := help
-.PHONY: help up down reset ps logs topics counts smoke lint format test coverage check-config build ci data matches bronze replay check silver streaming streaming-stop gold gold-sql soda soda-silver soda-gold soda-demo app app-stop dagster dagster-stop evidence monitoring monitoring-stop benchmark benchmark-report bronze-prune demo demo-reset demo-stop
+.PHONY: help doctor up down reset ps logs topics counts smoke lint format test coverage check-config build ci data matches bronze replay check silver streaming streaming-stop gold gold-sql soda soda-silver soda-gold soda-demo app app-stop dagster dagster-stop evidence monitoring monitoring-stop benchmark benchmark-report bronze-prune demo demo-reset demo-stop
 
 DOCKER ?= docker
 COMPOSE = $(DOCKER) compose
@@ -18,6 +18,9 @@ ALERTMANAGER_IMAGE = $(shell grep -oE 'prom/alertmanager:[^" ]+' docker-compose.
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-16s %s\n",$$1,$$2}'
+
+doctor: ## Check local prerequisites (Python, Make, Docker Compose, disk, .env)
+	python scripts/check_env.py
 
 up: ## Start MinIO, Kafka, Kafka UI, Spark and the Bronze writer (creates .env if missing)
 	@test -f .env || cp .env.example .env
