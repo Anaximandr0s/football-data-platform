@@ -91,6 +91,7 @@ Needs Docker with Compose, Python 3.11+, `make`, and about 1 GB of disk. On Wind
 ```bash
 git clone https://github.com/Anaximandr0s/football-data-platform.git && cd football-data-platform
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+make doctor      # verify Python, Docker Compose, disk space and .env
 make matches demo demo-reset     # download the 4 matches, start everything, replay each one at x60
 ```
 
