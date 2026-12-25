@@ -3,7 +3,7 @@
 
 # --- Ingestion: download, convert, replay to Kafka, bronze writer ---
 pandas>=3.1,<4
-pyarrow>=26,<27
+pyarrow>=26,<28
 confluent-kafka>=2.16,<3
 boto3>=1.43,<2
 
